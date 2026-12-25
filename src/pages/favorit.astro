@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Gallery from "../components/Gallery.astro";
+import { assets } from "../data/assets";
+import { site } from "../data/site";
+---
+<Layout
+  title={`Favorit saya — ${site.name}`}
+  description="Asset yang kamu simpan sebagai favorit di DawnVault, tersimpan di browser ini."
+>
+  <div class="wrap">
+    <div class="page-head">
+      <h1>Favorit saya</h1>
+      <p>
+        Asset yang kamu tandai dengan tombol hati muncul di sini. Daftarnya tersimpan
+        di browser ini saja (localStorage), jadi tidak ikut pindah kalau ganti perangkat.
+      </p>
+    </div>
+    <section class="section">
+      <Gallery items={assets} favoritesOnly={true} searchPlaceholder="Cari di favoritmu…" />
+    </section>
+  </div>
+</Layout>

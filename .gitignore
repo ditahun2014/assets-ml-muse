@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+screenshots/
+catalog.generated.json
+assets-src/*
+!assets-src/README.md

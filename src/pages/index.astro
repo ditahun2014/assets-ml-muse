@@ -1,0 +1,123 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Gallery from "../components/Gallery.astro";
+import AssetCard from "../components/AssetCard.astro";
+import Icon from "../components/Icon.astro";
+import { assets, categories, heroes } from "../data/assets";
+import { site } from "../data/site";
+
+const vaultSlugs = [
+  "border-contoh-01-mahkota-emas",
+  "emote-contoh-01-senyum-bintang",
+  "portrait-contoh-01-penjaga-fajar",
+  "splash-contoh-01-lembah-senja",
+  "rank-contoh-02-emblem-emas",
+  "skill-contoh-01-api-berputar",
+];
+const vault = vaultSlugs.map((s) => assets.find((a) => a.slug === s)!).filter(Boolean);
+const latest = [...assets].sort((a, b) => b.addedAt.localeCompare(a.addedAt)).slice(0, 4);
+const catThumb = (slug: string) => assets.find((a) => a.category === slug)!;
+const catCount = (slug: string) => assets.filter((a) => a.category === slug).length;
+---
+<Layout title={`${site.name} — Arsip Asset MLBB Fan-Made`}>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <h1>Cari emote, border, portrait hero.</h1>
+        <p class="lead">
+          {site.name} adalah arsip fan-made buat kebutuhan thumbnail, DP squad, poster,
+          dan overlay stream. Semua asset bisa dicari per nama, hero, dan event.
+        </p>
+        <form class="hero-search" data-hero-search>
+          <label class="sr-only" for="hero-q">Cari asset</label>
+          <input id="hero-q" type="search" placeholder="border, emote, Layla…" autocomplete="off" />
+          <button class="btn" type="submit"><Icon name="search" size={16} /> Cari asset</button>
+          <a class="btn btn-ghost" href="#kategori">Lihat kategori</a>
+        </form>
+        <p class="hero-note">
+          <strong>Prototipe:</strong> {assets.length} asset di bawah ini adalah contoh orisinal
+          buatan sendiri, diberi badge “Contoh”, dan benar-benar bisa diunduh untuk mengetes alurnya.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>{assets.length}</b><span>asset contoh</span></div>
+          <div class="stat"><b>{categories.length}</b><span>kategori</span></div>
+          <div class="stat"><b>{heroes.length}</b><span>hero</span></div>
+        </div>
+      </div>
+      <div class="vault" aria-label="Pratinjau isi vault">
+        <div class="vault-head">
+          <b>Isi vault</b>
+          <span>latar kotak-kotak = transparan</span>
+        </div>
+        <div class="vault-slots">
+          {vault.map((a) => (
+            <figure class="slot checker" style="margin:0">
+              <img src={a.thumb} alt={`Contoh ${a.categoryName}: ${a.name}`} width={a.width} height={a.height} />
+              <figcaption>{a.categoryName} · Contoh</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="vault-foot">
+          Klik kartu asset di galeri untuk pratinjau besar, ganti latar transparan/gelap/terang,
+          lalu unduh file-nya langsung.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kategori">
+    <div class="wrap">
+      <p class="section-label">Kategori</p>
+      <div class="section-head">
+        <div>
+          <h2>Enam rak arsip</h2>
+          <p>Enam rak utama arsip. Tiap rak punya rasio thumbnail terkunci sendiri.</p>
+        </div>
+      </div>
+      <div class="cat-grid">
+        {categories.map((c) => (
+          <a class="cat-card" href={`/kategori/${c.slug}/`}>
+            <span class="cat-thumb checker">
+              <img src={catThumb(c.slug).thumb} alt="" loading="lazy" />
+            </span>
+            <span>
+              <h3>{c.name}</h3>
+              <p>{c.blurb}</p>
+              <span class="cat-count">{catCount(c.slug)} asset contoh</span>
+            </span>
+            <span class="cat-arrow" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="section-label">Terbaru</p>
+      <div class="section-head">
+        <div>
+          <h2>Terbaru ditambahkan</h2>
+          <p>Empat asset contoh paling baru masuk katalog.</p>
+        </div>
+        <a href="#galeri">Lihat semua asset</a>
+      </div>
+      <div class="asset-grid">
+        {latest.map((a) => <AssetCard asset={a} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="galeri">
+    <div class="wrap">
+      <p class="section-label">Galeri</p>
+      <div class="section-head">
+        <div>
+          <h2>Jelajahi asset</h2>
+          <p>Cari, saring per kategori dan hero, simpan favorit, atau unduh hasil filter sekaligus sebagai ZIP.</p>
+        </div>
+      </div>
+      <Gallery items={assets} />
+    </div>
+  </section>
+</Layout>

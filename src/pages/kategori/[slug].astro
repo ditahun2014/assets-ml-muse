@@ -1,0 +1,27 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Gallery from "../../components/Gallery.astro";
+import { assets, categories } from "../../data/assets";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { slug: c.slug }, props: { category: c } }));
+}
+const { category } = Astro.props;
+const items = assets.filter((a) => a.category === category.slug);
+---
+<Layout
+  title={`${category.name} — ${site.name}`}
+  description={`${category.blurb} Lihat ${items.length} asset contoh kategori ${category.name} di ${site.name}.`}
+>
+  <div class="wrap">
+    <p class="breadcrumb"><a href="/">Beranda</a> / <a href="/#kategori">Kategori</a> / {category.name}</p>
+    <div class="page-head">
+      <h1>{category.name}</h1>
+      <p>{category.blurb} Ada {items.length} asset contoh di rak ini, semuanya orisinal dan bisa diunduh untuk mengetes alur prototipe.</p>
+    </div>
+    <section class="section">
+      <Gallery items={items} showCategoryChips={false} previewRatio={category.ratio} />
+    </section>
+  </div>
+</Layout>

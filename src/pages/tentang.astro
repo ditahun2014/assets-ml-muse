@@ -1,0 +1,58 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { assets, categories } from "../data/assets";
+import { site } from "../data/site";
+---
+<Layout
+  title={`Tentang — ${site.name}`}
+  description={`${site.name} adalah arsip asset MLBB fan-made, tidak berafiliasi dengan Moonton. Cara kerja katalog, status prototipe, dan kontak takedown.`}
+>
+  <div class="wrap">
+    <article class="prose" style="padding: 30px 0 10px">
+      <h1>Tentang {site.name}</h1>
+      <p>
+        {site.name} adalah arsip fan-made untuk mencari dan mengunduh asset seputar
+        Mobile Legends: battle emote, avatar border, hero portrait, splash art,
+        skill icon, dan rank icon. Tujuannya praktis: kreator thumbnail, admin squad,
+        dan streamer bisa menemukan file yang mereka butuhkan tanpa menggali folder
+        yang berantakan.
+      </p>
+
+      <h2>Status prototipe</h2>
+      <p>
+        Versi ini masih prototipe. {assets.length} asset yang ada di katalog adalah
+        <strong> contoh orisinal buatan sendiri</strong> (gambar SVG abstrak/ikonik),
+        masing-masing diberi badge “Contoh”. Nama hero dan event di metadata hanya
+        contoh pengisian katalog. Belum ada asset resmi game di situs ini.
+      </p>
+
+      <h2>Cara kerja katalog</h2>
+      <ul>
+        <li>Katalog disimpan sebagai data terpusat, jadi nama, kategori, hero, event, dimensi, dan ukuran file selalu konsisten di semua halaman.</li>
+        <li>Pencarian mengurutkan nama yang diawali kata kunci paling atas, lalu nama yang katanya diawali kata kunci, baru yang sekadar mengandungnya.</li>
+        <li>Pratinjau memakai latar kotak-kotak untuk menunjukkan transparansi, dan bisa diganti ke latar gelap atau terang.</li>
+        <li>Favorit tersimpan di browser pengunjung, tanpa akun dan tanpa pelacakan.</li>
+        <li>Hasil filter bisa diunduh sekaligus sebagai satu file ZIP.</li>
+        <li>Ada {categories.length} kategori: {categories.map((c) => c.name).join(", ")}.</li>
+      </ul>
+
+      <h2>Hak cipta dan takedown</h2>
+      <p>
+        {site.name} adalah proyek penggemar dan <strong>tidak berafiliasi, tidak
+        didukung, dan tidak disponsori oleh Moonton</strong>. Mobile Legends: Bang Bang
+        beserta nama hero dan seluruh artwork resminya adalah milik pemilik haknya.
+        Asset di arsip ini tidak untuk dijual.
+      </p>
+      <p>
+        Kalau kamu pemilik hak dan menemukan materi yang perlu diturunkan, hubungi
+        <a href={`mailto:${site.takedownEmail}`}>{site.takedownEmail}</a>
+        dengan tautan halaman asset-nya. Materi yang dilaporkan akan ditinjau dan
+        diturunkan bila terbukti melanggar.
+      </p>
+      <p>
+        Catatan: alamat email di atas masih placeholder prototipe dan akan diganti
+        dengan kontak yang benar-benar dipantau sebelum situs ini dipublikasikan.
+      </p>
+    </article>
+  </div>
+</Layout>

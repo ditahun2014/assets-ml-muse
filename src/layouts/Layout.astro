@@ -1,0 +1,104 @@
+---
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import { assets } from "../data/assets";
+interface Props { title: string; description?: string }
+const { title, description = site.description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.domain).href;
+const modalData = assets.map((a) => ({ ...a }));
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#000000" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap header-in">
+        <a class="logo" href="/" aria-label={`${site.name} — beranda`}>
+          <span class="logo-tag">[Vault]</span>
+          <span class="logo-word">{site.name}</span>
+        </a>
+        <nav class="main-nav" aria-label="Navigasi utama">
+          <a href="/#kategori">Kategori</a>
+          <a href="/favorit/">Favorit</a>
+          <a href="/tentang/">Tentang</a>
+          <a class="header-cta" href="/#galeri" data-header-search aria-label="Cari asset">
+            <Icon name="search" size={15} /> Cari
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <span class="footer-brand">{site.name}</span> — {site.tagline}.<br />
+          Fan-made, tidak berafiliasi dengan Moonton. Mobile Legends: Bang Bang adalah
+          merek dagang pemiliknya. Prototipe ini berisi asset contoh orisinal.
+        </div>
+        <nav aria-label="Navigasi kaki">
+          <a href="/#kategori">Kategori</a>
+          <a href="/favorit/">Favorit</a>
+          <a href="/tentang/">Tentang &amp; takedown</a>
+        </nav>
+      </div>
+    </footer>
+
+    <dialog class="asset-modal" id="asset-modal" aria-labelledby="modal-name">
+      <button class="icon-btn modal-close" type="button" data-modal-close aria-label="Tutup pratinjau">
+        <Icon name="x" size={20} />
+      </button>
+      <div class="modal-in">
+        <div class="modal-preview checker" id="modal-preview" data-preview-bg="checker">
+          <span class="badge-sample">Contoh</span>
+          <img id="modal-img" alt="" />
+        </div>
+        <div class="modal-side">
+          <h2 id="modal-name"></h2>
+          <div class="card-meta" id="modal-sub"></div>
+          <div class="bg-toggle" role="group" aria-label="Latar pratinjau">
+            <button class="chip" type="button" data-set-bg="checker" aria-pressed="true">Transparan</button>
+            <button class="chip" type="button" data-set-bg="gelap" aria-pressed="false">Gelap</button>
+            <button class="chip" type="button" data-set-bg="terang" aria-pressed="false">Terang</button>
+          </div>
+          <table class="meta-table"><tbody id="modal-meta"></tbody></table>
+          <div class="modal-actions">
+            <a class="btn" id="modal-download" href="#" download>
+              <Icon name="download" size={18} /> Unduh file
+            </a>
+            <button class="btn btn-ghost" type="button" id="modal-copy">
+              <Icon name="link" size={18} /> Salin tautan detail
+            </button>
+            <button class="btn btn-ghost" type="button" id="modal-fav" aria-pressed="false">
+              <Icon name="heart" size={18} /> Favorit
+            </button>
+            <a class="btn btn-ghost" id="modal-detail" href="#">Halaman detail</a>
+          </div>
+          <div class="copy-status" id="modal-copy-status" aria-live="polite"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="application/json" id="asset-data" set:html={JSON.stringify(modalData)} />
+    <script>
+      import "../scripts/app.js";
+    </script>
+  </body>
+</html>

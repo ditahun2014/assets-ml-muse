@@ -1,0 +1,87 @@
+---
+import AssetCard from "./AssetCard.astro";
+import Icon from "./Icon.astro";
+import { categories, type AssetItem } from "../data/assets";
+interface Props {
+  items: AssetItem[];
+  showCategoryChips?: boolean;
+  favoritesOnly?: boolean;
+  previewRatio?: string;
+  searchPlaceholder?: string;
+}
+const {
+  items,
+  showCategoryChips = true,
+  favoritesOnly = false,
+  previewRatio = "5 / 4",
+  searchPlaceholder = "Cari nama, hero, event…",
+} = Astro.props;
+const heroOptions = [...new Set(items.map((a) => a.hero))].sort((a, b) => a.localeCompare(b));
+---
+<div data-gallery data-favorites-only={favoritesOnly ? "true" : "false"}>
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <label class="search-box">
+        <span class="sr-only">Cari asset</span>
+        <input type="search" data-gallery-search placeholder={searchPlaceholder} autocomplete="off" />
+      </label>
+      <label>
+        <span class="sr-only">Filter hero</span>
+        <select class="select" data-gallery-hero>
+          <option value="">Semua hero</option>
+          {heroOptions.map((h) => <option value={h}>{h}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="sr-only">Urutan</span>
+        <select class="select" data-gallery-sort>
+          <option value="terbaru">Terbaru dulu</option>
+          <option value="nama">Nama A–Z</option>
+        </select>
+      </label>
+      {!favoritesOnly && (
+        <button class="chip" type="button" data-gallery-fav-toggle aria-pressed="false">
+          Hanya favorit
+        </button>
+      )}
+      <button class="btn btn-ghost" type="button" data-gallery-zip>
+        <Icon name="archive" size={17} /> Unduh hasil filter (.zip)
+      </button>
+    </div>
+    {showCategoryChips && (
+      <div class="toolbar-row chips" role="group" aria-label="Filter kategori">
+        <button class="chip" type="button" data-chip-category="" aria-pressed="true">Semua</button>
+        {categories.map((c) => (
+          <button class="chip" type="button" data-chip-category={c.slug} aria-pressed="false">{c.name}</button>
+        ))}
+      </div>
+    )}
+    <div class="toolbar-row">
+      <span class="result-count" data-gallery-count aria-live="polite"></span>
+      <span class="zip-status" data-zip-status aria-live="polite"></span>
+    </div>
+  </div>
+
+  <div class="asset-grid" data-gallery-grid style={`--preview-ratio: ${previewRatio}`}>
+    {items.map((a) => <AssetCard asset={a} />)}
+  </div>
+
+  <div class="empty-state" data-gallery-empty hidden>
+    {favoritesOnly ? (
+      <>
+        <h3>Belum ada favorit yang cocok</h3>
+        <p>
+          Tekan tombol hati pada kartu asset untuk menyimpannya di sini. Favorit tersimpan
+          di browser ini saja, tanpa akun. Kalau filter di atas sedang aktif, coba longgarkan dulu.
+        </p>
+        <a class="btn" href="/#galeri">Jelajahi asset</a>
+      </>
+    ) : (
+      <>
+        <h3>Tidak ada asset yang cocok</h3>
+        <p>Coba kata kunci yang lebih pendek, ganti hero, atau reset semua filter untuk melihat katalog lagi.</p>
+        <button class="btn" type="button" data-gallery-reset>Reset filter</button>
+      </>
+    )}
+  </div>
+</div>

@@ -1,0 +1,84 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import AssetCard from "../../components/AssetCard.astro";
+import Icon from "../../components/Icon.astro";
+import { assets, formatBytes, formatDate } from "../../data/assets";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return assets.map((a) => ({ params: { slug: a.slug }, props: { asset: a } }));
+}
+const { asset: a } = Astro.props;
+const related = assets.filter((x) => x.category === a.category && x.slug !== a.slug).slice(0, 4);
+const ratio = a.category === "hero-portrait" ? "3 / 4" : a.category === "splash-art" ? "16 / 9" : "1 / 1";
+---
+<Layout
+  title={`${a.name} — ${site.name}`}
+  description={`Unduh ${a.name} (${a.categoryName}, ${a.format} ${a.width}×${a.height}) dari arsip fan-made ${site.name}. Asset contoh orisinal.`}
+>
+  <div class="wrap">
+    <p class="breadcrumb">
+      <a href="/">Beranda</a> / <a href={`/kategori/${a.category}/`}>{a.categoryName}</a> / {a.name}
+    </p>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-preview checker" id="detail-preview" data-preview-bg="checker">
+          {a.isSample && <span class="badge-sample">Contoh</span>}
+          <img src={a.file} alt={`Pratinjau ${a.name}`} width={a.width} height={a.height} />
+        </div>
+        <div class="bg-toggle" role="group" aria-label="Latar pratinjau">
+          <button class="chip" type="button" data-set-bg="checker" data-bg-target="detail-preview" aria-pressed="true">Transparan</button>
+          <button class="chip" type="button" data-set-bg="gelap" data-bg-target="detail-preview" aria-pressed="false">Gelap</button>
+          <button class="chip" type="button" data-set-bg="terang" data-bg-target="detail-preview" aria-pressed="false">Terang</button>
+        </div>
+      </div>
+      <div class="detail-side">
+        <h1>{a.name}</h1>
+        <p class="sub">{a.categoryName} · {a.hero} · {a.event} {a.year}</p>
+        {a.isSample && (
+          <p class="sample-note">
+            Ini <strong>asset contoh orisinal</strong> buatan {site.name} untuk prototipe,
+            bukan asset resmi Mobile Legends. File-nya tetap bisa diunduh untuk mengetes alur unduhan.
+          </p>
+        )}
+        <table class="meta-table">
+          <tbody>
+            <tr><th>Kategori</th><td>{a.categoryName}</td></tr>
+            <tr><th>Hero terkait</th><td>{a.hero}</td></tr>
+            <tr><th>Event</th><td>{a.event} ({a.year})</td></tr>
+            <tr><th>Format</th><td>{a.format}</td></tr>
+            <tr><th>Dimensi</th><td>{a.width} × {a.height} px</td></tr>
+            <tr><th>Ukuran file</th><td>{formatBytes(a.sizeBytes)}</td></tr>
+            <tr><th>Ditambahkan</th><td>{formatDate(a.addedAt)}</td></tr>
+            <tr><th>Tag</th><td>{a.tags.join(", ")}</td></tr>
+          </tbody>
+        </table>
+        <div class="modal-actions">
+          <a class="btn" href={a.file} download><Icon name="download" size={18} /> Unduh file</a>
+          <button class="btn btn-ghost" type="button" data-copy-link>
+            <Icon name="link" size={18} /> Salin tautan
+          </button>
+          <button class="btn btn-ghost" type="button" data-fav={a.slug} aria-pressed="false">
+            <Icon name="heart" size={18} /> Favorit
+          </button>
+        </div>
+        <div class="copy-status" data-copy-status aria-live="polite"></div>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <h2>Asset terkait</h2>
+            <p>Masih dari rak {a.categoryName}.</p>
+          </div>
+          <a href={`/kategori/${a.category}/`}>Lihat semua {a.categoryName}</a>
+        </div>
+        <div class="asset-grid" style={`--preview-ratio: ${ratio}`}>
+          {related.map((x) => <AssetCard asset={x} />)}
+        </div>
+      </section>
+    )}
+  </div>
+</Layout>
