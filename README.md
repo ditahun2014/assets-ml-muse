@@ -6,7 +6,8 @@ avatar border, hero portrait, splash art, skill icon, dan rank icon.
 **Status: prototipe.** Katalog saat ini berisi **24 asset contoh orisinal**
 (gambar SVG abstrak/ikonik buatan sendiri, bukan asset resmi Moonton), masing-masing
 diberi badge **“Contoh”** dan benar-benar bisa diunduh untuk mengetes alur situs.
-Belum ada repo GitHub dan belum di-deploy.
+Repo: <https://github.com/ditahun2014/assets-ml-muse> · Live:
+<https://assets-ml-muse.pages.dev/>
 
 ## Menjalankan
 
@@ -119,19 +120,18 @@ berat, jadi rencananya:
 - Di metadata, `thumb` menunjuk thumbnail WebP dan `file` menunjuk file asli di R2.
   Tidak ada perubahan kode lain yang dibutuhkan.
 
-## Deploy ke Cloudflare Pages (nanti, setelah repo dibuat)
+## Deploy ke Cloudflare Pages
 
-1. Buat repo GitHub kosong, lalu push source proyek ini (tanpa `node_modules/`,
-   `dist/`, dan `screenshots/` — sudah diatur `.gitignore`).
-2. Di Cloudflare Pages: **Create project → Connect to Git**, pilih repo tersebut.
-3. Setting build:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Production branch: `main`
-4. Setelah deploy pertama, catat domain `*.pages.dev` aslinya, lalu ganti
-   placeholder domain (lihat bawah) dan deploy ulang agar canonical, sitemap,
-   dan robots menunjuk domain yang benar.
+Sudah ter-deploy dari repo di atas ke <https://assets-ml-muse.pages.dev/>.
+Setting build yang dipakai:
+
+- Framework preset: **Astro**
+- Build command: `npm run build`
+- Build output directory: `dist`
+- Production branch: `main`
+
+Push berikutnya ke `main` akan ter-deploy ulang otomatis. Canonical, sitemap,
+dan robots sudah menunjuk domain live tersebut.
 
 ## Placeholder yang wajib diganti
 
@@ -140,7 +140,7 @@ Semua terpusat di `src/data/site.ts` (dan `site` di `astro.config.mjs`):
 | Placeholder | Nilai sekarang | Ganti dengan |
 |---|---|---|
 | Nama situs | `DawnVault` | Nama final pilihan pemilik |
-| Domain | `https://example.com` | Domain publik asli setelah deploy |
+| Domain | `https://assets-ml-muse.pages.dev` | Sudah domain publik asli; ganti bila pindah domain |
 | Email takedown | `takedown@example.com` | Email yang benar-benar dipantau |
 | Asset katalog | 24 contoh orisinal | Pack asset asli lewat importer |
 | Nama hero/event | Contoh pengisian metadata | Data katalog asli |

@@ -1,8 +1,7 @@
 import { defineConfig } from "astro/config";
 
-// Domain placeholder: ganti di src/data/site.ts setelah deploy pertama,
-// lalu samakan nilai site di sini dengan domain publik aslinya.
+// Domain publik asli; samakan dengan domain di src/data/site.ts.
 export default defineConfig({
-  site: "https://example.com",
+  site: "https://assets-ml-muse.pages.dev",
   build: { inlineStylesheets: "always" },
 });
