@@ -1,6 +1,12 @@
 // Katalog asset DawnVault. File ini dihasilkan scripts/generate-samples.mjs
 // untuk 24 asset CONTOH orisinal. Untuk pack asli: jalankan importer
 // (npm run import-assets) lalu ganti isi array "assets" dengan hasil review-nya.
+//
+// "file" dan "thumb" adalah PATH RELATIF, bukan URL final:
+//   file:  "files/<kategori>/<nama>.png"   (contoh lokal: "assets/sample/...svg")
+//   thumb: "thumbs/<kategori>/<nama>.webp" (opsional; kosong = pakai file)
+// URL final dirakit resolveAssetUrl/resolveThumbUrl di src/data/site.ts
+// sesuai mode penyimpanan (local | pages), jadi pindah host = ganti config.
 export interface AssetItem {
   slug: string;
   name: string;
@@ -48,8 +54,8 @@ export const assets: AssetItem[] = [
       "bintang",
       "lucu"
     ],
-    "thumb": "/assets/sample/emote-contoh-01-senyum-bintang.svg",
-    "file": "/assets/sample/emote-contoh-01-senyum-bintang.svg",
+    "thumb": "assets/sample/emote-contoh-01-senyum-bintang.svg",
+    "file": "assets/sample/emote-contoh-01-senyum-bintang.svg",
     "isSample": true
   },
   {
@@ -70,8 +76,8 @@ export const assets: AssetItem[] = [
       "daun",
       "lucu"
     ],
-    "thumb": "/assets/sample/emote-contoh-02-kedip-daun.svg",
-    "file": "/assets/sample/emote-contoh-02-kedip-daun.svg",
+    "thumb": "assets/sample/emote-contoh-02-kedip-daun.svg",
+    "file": "assets/sample/emote-contoh-02-kedip-daun.svg",
     "isSample": true
   },
   {
@@ -92,8 +98,8 @@ export const assets: AssetItem[] = [
       "bulan",
       "malam"
     ],
-    "thumb": "/assets/sample/emote-contoh-03-ngantuk-bulan.svg",
-    "file": "/assets/sample/emote-contoh-03-ngantuk-bulan.svg",
+    "thumb": "assets/sample/emote-contoh-03-ngantuk-bulan.svg",
+    "file": "assets/sample/emote-contoh-03-ngantuk-bulan.svg",
     "isSample": true
   },
   {
@@ -113,8 +119,8 @@ export const assets: AssetItem[] = [
       "kacamata",
       "keren"
     ],
-    "thumb": "/assets/sample/emote-contoh-04-kacamata-keren.svg",
-    "file": "/assets/sample/emote-contoh-04-kacamata-keren.svg",
+    "thumb": "assets/sample/emote-contoh-04-kacamata-keren.svg",
+    "file": "assets/sample/emote-contoh-04-kacamata-keren.svg",
     "isSample": true
   },
   {
@@ -134,8 +140,8 @@ export const assets: AssetItem[] = [
       "tanduk",
       "jahil"
     ],
-    "thumb": "/assets/sample/emote-contoh-05-tanduk-kecil.svg",
-    "file": "/assets/sample/emote-contoh-05-tanduk-kecil.svg",
+    "thumb": "assets/sample/emote-contoh-05-tanduk-kecil.svg",
+    "file": "assets/sample/emote-contoh-05-tanduk-kecil.svg",
     "isSample": true
   },
   {
@@ -155,8 +161,8 @@ export const assets: AssetItem[] = [
       "tertawa",
       "lucu"
     ],
-    "thumb": "/assets/sample/emote-contoh-06-tertawa-lebar.svg",
-    "file": "/assets/sample/emote-contoh-06-tertawa-lebar.svg",
+    "thumb": "assets/sample/emote-contoh-06-tertawa-lebar.svg",
+    "file": "assets/sample/emote-contoh-06-tertawa-lebar.svg",
     "isSample": true
   },
   {
@@ -177,8 +183,8 @@ export const assets: AssetItem[] = [
       "emas",
       "frame"
     ],
-    "thumb": "/assets/sample/border-contoh-01-mahkota-emas.svg",
-    "file": "/assets/sample/border-contoh-01-mahkota-emas.svg",
+    "thumb": "assets/sample/border-contoh-01-mahkota-emas.svg",
+    "file": "assets/sample/border-contoh-01-mahkota-emas.svg",
     "isSample": true
   },
   {
@@ -199,8 +205,8 @@ export const assets: AssetItem[] = [
       "langit",
       "frame"
     ],
-    "thumb": "/assets/sample/border-contoh-02-sayap-langit.svg",
-    "file": "/assets/sample/border-contoh-02-sayap-langit.svg",
+    "thumb": "assets/sample/border-contoh-02-sayap-langit.svg",
+    "file": "assets/sample/border-contoh-02-sayap-langit.svg",
     "isSample": true
   },
   {
@@ -221,8 +227,8 @@ export const assets: AssetItem[] = [
       "ungu",
       "frame"
     ],
-    "thumb": "/assets/sample/border-contoh-03-kristal-ungu.svg",
-    "file": "/assets/sample/border-contoh-03-kristal-ungu.svg",
+    "thumb": "assets/sample/border-contoh-03-kristal-ungu.svg",
+    "file": "assets/sample/border-contoh-03-kristal-ungu.svg",
     "isSample": true
   },
   {
@@ -243,8 +249,8 @@ export const assets: AssetItem[] = [
       "laurel",
       "frame"
     ],
-    "thumb": "/assets/sample/border-contoh-04-daun-laurel.svg",
-    "file": "/assets/sample/border-contoh-04-daun-laurel.svg",
+    "thumb": "assets/sample/border-contoh-04-daun-laurel.svg",
+    "file": "assets/sample/border-contoh-04-daun-laurel.svg",
     "isSample": true
   },
   {
@@ -265,8 +271,8 @@ export const assets: AssetItem[] = [
       "fajar",
       "frame"
     ],
-    "thumb": "/assets/sample/border-contoh-05-bintang-fajar.svg",
-    "file": "/assets/sample/border-contoh-05-bintang-fajar.svg",
+    "thumb": "assets/sample/border-contoh-05-bintang-fajar.svg",
+    "file": "assets/sample/border-contoh-05-bintang-fajar.svg",
     "isSample": true
   },
   {
@@ -287,8 +293,8 @@ export const assets: AssetItem[] = [
       "fajar",
       "siluet"
     ],
-    "thumb": "/assets/sample/portrait-contoh-01-penjaga-fajar.svg",
-    "file": "/assets/sample/portrait-contoh-01-penjaga-fajar.svg",
+    "thumb": "assets/sample/portrait-contoh-01-penjaga-fajar.svg",
+    "file": "assets/sample/portrait-contoh-01-penjaga-fajar.svg",
     "isSample": true
   },
   {
@@ -309,8 +315,8 @@ export const assets: AssetItem[] = [
       "ungu",
       "siluet"
     ],
-    "thumb": "/assets/sample/portrait-contoh-02-rambut-ungu.svg",
-    "file": "/assets/sample/portrait-contoh-02-rambut-ungu.svg",
+    "thumb": "assets/sample/portrait-contoh-02-rambut-ungu.svg",
+    "file": "assets/sample/portrait-contoh-02-rambut-ungu.svg",
     "isSample": true
   },
   {
@@ -331,8 +337,8 @@ export const assets: AssetItem[] = [
       "permata",
       "siluet"
     ],
-    "thumb": "/assets/sample/portrait-contoh-03-permata-hijau.svg",
-    "file": "/assets/sample/portrait-contoh-03-permata-hijau.svg",
+    "thumb": "assets/sample/portrait-contoh-03-permata-hijau.svg",
+    "file": "assets/sample/portrait-contoh-03-permata-hijau.svg",
     "isSample": true
   },
   {
@@ -353,8 +359,8 @@ export const assets: AssetItem[] = [
       "senja",
       "siluet"
     ],
-    "thumb": "/assets/sample/portrait-contoh-04-tanduk-senja.svg",
-    "file": "/assets/sample/portrait-contoh-04-tanduk-senja.svg",
+    "thumb": "assets/sample/portrait-contoh-04-tanduk-senja.svg",
+    "file": "assets/sample/portrait-contoh-04-tanduk-senja.svg",
     "isSample": true
   },
   {
@@ -375,8 +381,8 @@ export const assets: AssetItem[] = [
       "emas",
       "siluet"
     ],
-    "thumb": "/assets/sample/portrait-contoh-05-sanggul-emas.svg",
-    "file": "/assets/sample/portrait-contoh-05-sanggul-emas.svg",
+    "thumb": "assets/sample/portrait-contoh-05-sanggul-emas.svg",
+    "file": "assets/sample/portrait-contoh-05-sanggul-emas.svg",
     "isSample": true
   },
   {
@@ -397,8 +403,8 @@ export const assets: AssetItem[] = [
       "senja",
       "lanskap"
     ],
-    "thumb": "/assets/sample/splash-contoh-01-lembah-senja.svg",
-    "file": "/assets/sample/splash-contoh-01-lembah-senja.svg",
+    "thumb": "assets/sample/splash-contoh-01-lembah-senja.svg",
+    "file": "assets/sample/splash-contoh-01-lembah-senja.svg",
     "isSample": true
   },
   {
@@ -419,8 +425,8 @@ export const assets: AssetItem[] = [
       "badai",
       "lanskap"
     ],
-    "thumb": "/assets/sample/splash-contoh-02-puncak-badai.svg",
-    "file": "/assets/sample/splash-contoh-02-puncak-badai.svg",
+    "thumb": "assets/sample/splash-contoh-02-puncak-badai.svg",
+    "file": "assets/sample/splash-contoh-02-puncak-badai.svg",
     "isSample": true
   },
   {
@@ -441,8 +447,8 @@ export const assets: AssetItem[] = [
       "bulan",
       "lanskap"
     ],
-    "thumb": "/assets/sample/splash-contoh-03-danau-bulan.svg",
-    "file": "/assets/sample/splash-contoh-03-danau-bulan.svg",
+    "thumb": "assets/sample/splash-contoh-03-danau-bulan.svg",
+    "file": "assets/sample/splash-contoh-03-danau-bulan.svg",
     "isSample": true
   },
   {
@@ -462,8 +468,8 @@ export const assets: AssetItem[] = [
       "skill",
       "api"
     ],
-    "thumb": "/assets/sample/skill-contoh-01-api-berputar.svg",
-    "file": "/assets/sample/skill-contoh-01-api-berputar.svg",
+    "thumb": "assets/sample/skill-contoh-01-api-berputar.svg",
+    "file": "assets/sample/skill-contoh-01-api-berputar.svg",
     "isSample": true
   },
   {
@@ -483,8 +489,8 @@ export const assets: AssetItem[] = [
       "skill",
       "petir"
     ],
-    "thumb": "/assets/sample/skill-contoh-02-petir-cepat.svg",
-    "file": "/assets/sample/skill-contoh-02-petir-cepat.svg",
+    "thumb": "assets/sample/skill-contoh-02-petir-cepat.svg",
+    "file": "assets/sample/skill-contoh-02-petir-cepat.svg",
     "isSample": true
   },
   {
@@ -505,8 +511,8 @@ export const assets: AssetItem[] = [
       "perisai",
       "rank"
     ],
-    "thumb": "/assets/sample/skill-contoh-03-perisai-rank.svg",
-    "file": "/assets/sample/skill-contoh-03-perisai-rank.svg",
+    "thumb": "assets/sample/skill-contoh-03-perisai-rank.svg",
+    "file": "assets/sample/skill-contoh-03-perisai-rank.svg",
     "isSample": true
   },
   {
@@ -527,8 +533,8 @@ export const assets: AssetItem[] = [
       "emblem",
       "perak"
     ],
-    "thumb": "/assets/sample/rank-contoh-01-emblem-perak.svg",
-    "file": "/assets/sample/rank-contoh-01-emblem-perak.svg",
+    "thumb": "assets/sample/rank-contoh-01-emblem-perak.svg",
+    "file": "assets/sample/rank-contoh-01-emblem-perak.svg",
     "isSample": true
   },
   {
@@ -549,8 +555,8 @@ export const assets: AssetItem[] = [
       "emblem",
       "emas"
     ],
-    "thumb": "/assets/sample/rank-contoh-02-emblem-emas.svg",
-    "file": "/assets/sample/rank-contoh-02-emblem-emas.svg",
+    "thumb": "assets/sample/rank-contoh-02-emblem-emas.svg",
+    "file": "assets/sample/rank-contoh-02-emblem-emas.svg",
     "isSample": true
   }
 ];

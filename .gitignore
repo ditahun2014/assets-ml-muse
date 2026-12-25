@@ -5,3 +5,5 @@ screenshots/
 catalog.generated.json
 assets-src/*
 !assets-src/README.md
+dist-assets/
+packs/

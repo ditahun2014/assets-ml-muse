@@ -1,12 +1,18 @@
 ---
 import "../styles/global.css";
 import Icon from "../components/Icon.astro";
-import { site } from "../data/site";
+import { resolveAssetUrl, resolveThumbUrl, site } from "../data/site";
 import { assets } from "../data/assets";
 interface Props { title: string; description?: string }
 const { title, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.domain).href;
-const modalData = assets.map((a) => ({ ...a }));
+// URL file/thumbnail dirakit di sini agar app.js (modal + ZIP) menerima
+// URL final sesuai mode penyimpanan, katalog tetap path relatif.
+const modalData = assets.map((a) => ({
+  ...a,
+  file: resolveAssetUrl(a.file),
+  thumb: resolveThumbUrl(a.thumb, a.file),
+}));
 ---
 <!doctype html>
 <html lang="id">

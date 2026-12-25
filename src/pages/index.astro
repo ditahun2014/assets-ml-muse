@@ -4,7 +4,7 @@ import Gallery from "../components/Gallery.astro";
 import AssetCard from "../components/AssetCard.astro";
 import Icon from "../components/Icon.astro";
 import { assets, categories, heroes } from "../data/assets";
-import { site } from "../data/site";
+import { resolveThumbUrl, site } from "../data/site";
 
 const vaultSlugs = [
   "border-contoh-01-mahkota-emas",
@@ -52,7 +52,7 @@ const catCount = (slug: string) => assets.filter((a) => a.category === slug).len
         <div class="vault-slots">
           {vault.map((a) => (
             <figure class="slot checker" style="margin:0">
-              <img src={a.thumb} alt={`Contoh ${a.categoryName}: ${a.name}`} width={a.width} height={a.height} />
+              <img src={resolveThumbUrl(a.thumb, a.file)} alt={`Contoh ${a.categoryName}: ${a.name}`} width={a.width} height={a.height} />
               <figcaption>{a.categoryName} · Contoh</figcaption>
             </figure>
           ))}
@@ -78,7 +78,7 @@ const catCount = (slug: string) => assets.filter((a) => a.category === slug).len
         {categories.map((c) => (
           <a class="cat-card" href={`/kategori/${c.slug}/`}>
             <span class="cat-thumb checker">
-              <img src={catThumb(c.slug).thumb} alt="" loading="lazy" />
+              <img src={resolveThumbUrl(catThumb(c.slug).thumb, catThumb(c.slug).file)} alt="" loading="lazy" />
             </span>
             <span>
               <h3>{c.name}</h3>

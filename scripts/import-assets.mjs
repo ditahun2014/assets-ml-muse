@@ -1,42 +1,40 @@
 // Importer katalog asset DawnVault.
 //
 // Memindai folder per kategori:
-//   assets-src/battle-emote/*.png
-//   assets-src/avatar-border/*.png
-//   assets-src/hero-portrait/*.png
-//   assets-src/splash-art/*.png
-//   assets-src/skill-icon/*.png
-//   assets-src/rank-icon/*.png
+//   assets-src/battle-emote/*.png            file asli
+//   assets-src/battle-emote/thumbs/*.webp    thumbnail opsional (nama dasar sama)
+//   ... avatar-border, hero-portrait, splash-art, skill-icon, rank-icon
 // (ekstensi yang diterima: png, webp, jpg, jpeg, svg)
+//
+// Katalog hasil memakai PATH RELATIF sesuai struktur proyek Pages file:
+//   file:  "files/<kategori>/<nama>.png"
+//   thumb: "thumbs/<kategori>/<nama>.webp"  (tanpa thumbnail: sama dengan file)
+// URL final dirakit resolveAssetUrl di src/data/site.ts, jadi katalog tidak
+// perlu diubah saat pindah host.
 //
 // Hasilnya ditulis ke catalog.generated.json untuk DIREVIEW dulu — script ini
 // tidak pernah menimpa src/data/assets.ts secara diam-diam. Setelah hasilnya
-// dicek (nama, hero, event dilengkapi manual), salin isinya ke katalog utama
-// dan pindahkan file-nya ke public/assets/ atau unggah ke Cloudflare R2.
+// dicek (nama, hero, event dilengkapi manual), salin isinya ke katalog utama,
+// lalu siapkan upload file dengan npm run prepare-pages-assets dan ZIP pack
+// dengan npm run make-packs (lihat README, penyimpanan tanpa kartu).
 //
 // Pakai: npm run import-assets [-- --input folder --out file.json]
-import { readdir, readFile, stat, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  argVal,
+  CATEGORY_NAMES,
+  formatBytes,
+  pagesLimitViolations,
+  scanAssetsSrc,
+  summarize,
+} from "./lib/assets-src.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
-const argVal = (flag, fallback) => {
-  const i = args.indexOf(flag);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
-};
-const inputDir = path.resolve(root, argVal("--input", "assets-src"));
-const outFile = path.resolve(root, argVal("--out", "catalog.generated.json"));
-
-const CATEGORY_NAMES = {
-  "battle-emote": "Battle Emote",
-  "avatar-border": "Avatar Border",
-  "hero-portrait": "Hero Portrait",
-  "splash-art": "Splash Art",
-  "skill-icon": "Skill Icon",
-  "rank-icon": "Rank Icon",
-};
-const EXTS = new Set([".png", ".webp", ".jpg", ".jpeg", ".svg"]);
+const inputDir = path.resolve(root, argVal(args, "--input", "assets-src"));
+const outFile = path.resolve(root, argVal(args, "--out", "catalog.generated.json"));
 
 const slugify = (s) =>
   s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -64,63 +62,65 @@ async function svgSize(file) {
   return { width: w ? Number(w[1]) : null, height: h ? Number(h[1]) : null };
 }
 
-const today = new Date().toISOString().slice(0, 10);
-const catalog = [];
-const warnings = [];
-
-let categoryDirs = [];
+let scan;
 try {
-  categoryDirs = (await readdir(inputDir, { withFileTypes: true }))
-    .filter((d) => d.isDirectory())
-    .map((d) => d.name)
-    .sort();
-} catch {
-  console.error(`Folder input tidak ditemukan: ${inputDir}`);
+  scan = await scanAssetsSrc(inputDir);
+} catch (err) {
+  console.error(err.message);
   console.error("Buat folder assets-src/<kategori>/ lalu isi file asset-nya.");
   process.exit(1);
 }
+const warnings = [...scan.warnings];
+const today = new Date().toISOString().slice(0, 10);
+const catalog = [];
 
-for (const cat of categoryDirs) {
-  if (!CATEGORY_NAMES[cat]) {
-    warnings.push(`Folder "${cat}" bukan kategori dikenal, dilewati. Kategori valid: ${Object.keys(CATEGORY_NAMES).join(", ")}`);
-    continue;
+for (const item of scan.items) {
+  const ext = path.extname(item.fileName).toLowerCase();
+  const base = path.basename(item.fileName, ext);
+  const dims =
+    ext === ".png" ? await pngSize(item.fullPath)
+    : ext === ".svg" ? await svgSize(item.fullPath)
+    : { width: null, height: null };
+  if (dims.width == null) {
+    warnings.push(`${item.category}/${item.fileName}: dimensi tidak terbaca otomatis, isi manual.`);
   }
-  const dir = path.join(inputDir, cat);
-  const files = (await readdir(dir)).filter((f) => EXTS.has(path.extname(f).toLowerCase())).sort();
-  for (const file of files) {
-    const full = path.join(dir, file);
-    const ext = path.extname(file).toLowerCase();
-    const base = path.basename(file, ext);
-    const { size } = await stat(full);
-    const dims = ext === ".png" ? await pngSize(full) : ext === ".svg" ? await svgSize(full) : { width: null, height: null };
-    if (dims.width == null) warnings.push(`${cat}/${file}: dimensi tidak terbaca otomatis, isi manual.`);
-    catalog.push({
-      slug: slugify(`${cat}-${base}`),
-      name: titleize(base),
-      category: cat,
-      categoryName: CATEGORY_NAMES[cat],
-      hero: "",
-      event: "",
-      year: new Date().getFullYear(),
-      format: ext.slice(1).toUpperCase().replace("JPEG", "JPG"),
-      width: dims.width,
-      height: dims.height,
-      sizeBytes: size,
-      addedAt: today,
-      tags: [],
-      thumb: `/assets/${cat}/${file}`,
-      file: `/assets/${cat}/${file}`,
-      isSample: false,
-      sourcePath: path.relative(root, full),
-    });
-  }
+  catalog.push({
+    slug: slugify(`${item.category}-${base}`),
+    name: titleize(base),
+    category: item.category,
+    categoryName: CATEGORY_NAMES[item.category],
+    hero: "",
+    event: "",
+    year: new Date().getFullYear(),
+    format: ext.slice(1).toUpperCase().replace("JPEG", "JPG"),
+    width: dims.width,
+    height: dims.height,
+    sizeBytes: item.sizeBytes,
+    addedAt: today,
+    tags: [],
+    thumb: item.relThumb ?? item.relFile,
+    file: item.relFile,
+    isSample: false,
+    sourcePath: path.relative(root, item.fullPath),
+  });
 }
 
 await writeFile(outFile, JSON.stringify(catalog, null, 2) + "\n");
+const { fileCount, totalBytes } = summarize(scan.items);
 console.log(`OK: ${catalog.length} asset dipindai dari ${path.relative(root, inputDir)}/`);
 for (const cat of Object.keys(CATEGORY_NAMES)) {
   const n = catalog.filter((a) => a.category === cat).length;
   if (n) console.log(`- ${CATEGORY_NAMES[cat]}: ${n}`);
 }
+console.log(
+  `Total ${fileCount.toLocaleString("id-ID")} file (termasuk thumbnail), ${formatBytes(totalBytes)}.`
+);
 console.log(`Hasil review: ${path.relative(root, outFile)} (katalog utama TIDAK diubah)`);
 for (const w of warnings) console.log(`Peringatan: ${w}`);
+
+// +2: index.html dan _headers yang ditambahkan prepare-pages-assets.
+const violations = pagesLimitViolations(scan.items, { extraFiles: 2 });
+for (const v of violations) console.log(`Peringatan batas Pages: ${v}`);
+if (!violations.length && catalog.length) {
+  console.log("Batas Pages gratis terpenuhi: <= 20.000 file, tiap file <= 25 MiB.");
+}

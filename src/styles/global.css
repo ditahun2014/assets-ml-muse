@@ -159,6 +159,18 @@ section[id], div[id="galeri"] { scroll-margin-top: 88px; }
 .section-head a { color: var(--accent); font-size: 14px; text-decoration: none; white-space: nowrap; }
 .section-head a:hover { text-decoration: underline; }
 
+/* ---------- Panel pack ZIP (halaman kategori) ---------- */
+.pack-panel {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  flex-wrap: wrap; background: var(--panel); border: 1px solid var(--rule);
+  border-radius: var(--radius-panel); padding: 20px 24px; margin-top: 28px;
+}
+.pack-panel .section-label { margin: 0 0 8px; }
+.pack-text { color: var(--muted); margin: 0; font-size: 14px; line-height: 1.55; max-width: 42em; }
+.pack-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.pack-unavailable { opacity: 0.55; cursor: not-allowed; }
+.pack-unavailable:hover { border-color: var(--rule); }
+
 /* ---------- Kategori: baris dipisah rule ala daftar acuan ---------- */
 .cat-grid { border-top: 1px solid var(--rule); }
 .cat-card {

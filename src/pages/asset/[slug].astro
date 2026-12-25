@@ -3,7 +3,7 @@ import Layout from "../../layouts/Layout.astro";
 import AssetCard from "../../components/AssetCard.astro";
 import Icon from "../../components/Icon.astro";
 import { assets, formatBytes, formatDate } from "../../data/assets";
-import { site } from "../../data/site";
+import { resolveAssetUrl, site } from "../../data/site";
 
 export function getStaticPaths() {
   return assets.map((a) => ({ params: { slug: a.slug }, props: { asset: a } }));
@@ -24,7 +24,7 @@ const ratio = a.category === "hero-portrait" ? "3 / 4" : a.category === "splash-
       <div>
         <div class="detail-preview checker" id="detail-preview" data-preview-bg="checker">
           {a.isSample && <span class="badge-sample">Contoh</span>}
-          <img src={a.file} alt={`Pratinjau ${a.name}`} width={a.width} height={a.height} />
+          <img src={resolveAssetUrl(a.file)} alt={`Pratinjau ${a.name}`} width={a.width} height={a.height} />
         </div>
         <div class="bg-toggle" role="group" aria-label="Latar pratinjau">
           <button class="chip" type="button" data-set-bg="checker" data-bg-target="detail-preview" aria-pressed="true">Transparan</button>
@@ -54,7 +54,7 @@ const ratio = a.category === "hero-portrait" ? "3 / 4" : a.category === "splash-
           </tbody>
         </table>
         <div class="modal-actions">
-          <a class="btn" href={a.file} download><Icon name="download" size={18} /> Unduh file</a>
+          <a class="btn" href={resolveAssetUrl(a.file)} download><Icon name="download" size={18} /> Unduh file</a>
           <button class="btn btn-ghost" type="button" data-copy-link>
             <Icon name="link" size={18} /> Salin tautan
           </button>

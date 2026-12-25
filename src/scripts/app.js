@@ -330,25 +330,48 @@ async function downloadZip(slugs, btn, status) {
   btn.disabled = true;
   try {
     const entries = [];
+    const failed = [];
     for (let i = 0; i < slugs.length; i++) {
       const a = bySlug.get(slugs[i]);
       if (status) status.textContent = `Menyiapkan ZIP… ${i + 1}/${slugs.length}`;
-      const res = await fetch(a.file);
-      if (!res.ok) throw new Error(`Gagal mengambil ${a.name}`);
-      const data = new Uint8Array(await res.arrayBuffer());
-      entries.push({ name: `${a.category}/${a.file.split("/").pop()}`, data });
+      try {
+        // Mode "pages": file ada di origin proyek Pages lain, fetch butuh
+        // header Access-Control-Allow-Origin dari _headers proyek file.
+        const res = await fetch(a.file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = new Uint8Array(await res.arrayBuffer());
+        const fileName = decodeURIComponent(new URL(a.file, location.href).pathname.split("/").pop());
+        entries.push({ name: `${a.category}/${fileName}`, data });
+      } catch {
+        failed.push(a);
+      }
     }
-    const blob = buildZip(entries);
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "dawnvault-asset-filter.zip";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
-    if (status) status.textContent = `ZIP siap: ${entries.length} file.`;
-    toast(`ZIP berisi ${entries.length} asset diunduh`);
+    if (entries.length) {
+      const blob = buildZip(entries);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "dawnvault-asset-filter.zip";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+    if (!failed.length) {
+      if (status) status.textContent = `ZIP siap: ${entries.length} file.`;
+      toast(`ZIP berisi ${entries.length} asset diunduh`);
+    } else {
+      // Fallback: file yang gagal di-fetch (mis. CORS) dibuka di tab baru,
+      // dan tautannya juga ditampilkan bila popup diblokir browser.
+      failed.forEach((a) => window.open(a.file, "_blank", "noopener"));
+      if (status) {
+        status.innerHTML =
+          (entries.length ? `ZIP siap: ${entries.length} file. ` : "") +
+          `${failed.length} file tidak bisa dimasukkan ke ZIP, dibuka di tab baru: ` +
+          failed.map((a) => `<a href="${a.file}" target="_blank" rel="noopener">${a.name}</a>`).join(", ");
+      }
+      toast(entries.length ? "ZIP diunduh, sebagian file dibuka di tab baru" : "File dibuka di tab baru");
+    }
   } catch (err) {
     if (status) status.textContent = `Gagal membuat ZIP: ${err.message}`;
     toast("Gagal membuat ZIP, coba lagi");

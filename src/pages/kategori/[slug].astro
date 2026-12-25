@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Gallery from "../../components/Gallery.astro";
+import PackDownload from "../../components/PackDownload.astro";
 import { assets, categories } from "../../data/assets";
 import { site } from "../../data/site";
 
@@ -20,6 +21,7 @@ const items = assets.filter((a) => a.category === category.slug);
       <h1>{category.name}</h1>
       <p>{category.blurb} Ada {items.length} asset contoh di rak ini, semuanya orisinal dan bisa diunduh untuk mengetes alur prototipe.</p>
     </div>
+    <PackDownload category={category.slug} categoryName={category.name} />
     <section class="section">
       <Gallery items={items} showCategoryChips={false} previewRatio={category.ratio} />
     </section>

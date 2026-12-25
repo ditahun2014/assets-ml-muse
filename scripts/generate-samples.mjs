@@ -182,7 +182,7 @@ for (const [cat, name, hero, event, year, addedAt, tags] of ITEMS) {
   const [catName, w, h, draw] = CATS[cat];
   const slug = slugify(name);
   const svg = draw(idx, name);
-  const file = `/assets/sample/${slug}.svg`;
+  const file = `assets/sample/${slug}.svg`;
   await writeFile(path.join(outDir, `${slug}.svg`), svg);
   const { size } = await stat(path.join(outDir, `${slug}.svg`));
   assets.push({ slug, name, category: cat, categoryName: catName, hero, event, year, format: "SVG", width: w, height: h, sizeBytes: size, addedAt, tags, thumb: file, file, isSample: true });
@@ -191,6 +191,12 @@ for (const [cat, name, hero, event, year, addedAt, tags] of ITEMS) {
 const ts = `// Katalog asset DawnVault. File ini dihasilkan scripts/generate-samples.mjs
 // untuk 24 asset CONTOH orisinal. Untuk pack asli: jalankan importer
 // (npm run import-assets) lalu ganti isi array "assets" dengan hasil review-nya.
+//
+// "file" dan "thumb" adalah PATH RELATIF, bukan URL final:
+//   file:  "files/<kategori>/<nama>.png"   (contoh lokal: "assets/sample/...svg")
+//   thumb: "thumbs/<kategori>/<nama>.webp" (opsional; kosong = pakai file)
+// URL final dirakit resolveAssetUrl/resolveThumbUrl di src/data/site.ts
+// sesuai mode penyimpanan (local | pages), jadi pindah host = ganti config.
 export interface AssetItem {
   slug: string;
   name: string;

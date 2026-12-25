@@ -1,0 +1,40 @@
+---
+import Icon from "./Icon.astro";
+import { formatBytes } from "../data/assets";
+import { packDownloadUrl, packForCategory } from "../data/packs";
+interface Props { category: string; categoryName: string }
+const { category, categoryName } = Astro.props;
+const pack = packForCategory(category);
+const mirrors = (pack?.mirrors ?? []).filter((m) => m.url.trim() !== "");
+---
+{pack && (
+  <div class="pack-panel">
+    <div class="pack-info">
+      <p class="section-label">Pack ZIP</p>
+      <p class="pack-text">
+        Semua asset {categoryName} dalam satu ZIP
+        {pack.available && pack.sizeBytes != null
+          ? ` (${formatBytes(pack.sizeBytes)}), diunduh dari GitHub Releases.`
+          : " lewat GitHub Releases, dengan mirror cadangan bila tersedia."}
+      </p>
+    </div>
+    <div class="pack-actions">
+      {pack.available ? (
+        <>
+          <a class="btn" href={packDownloadUrl(pack)}>
+            <Icon name="archive" size={17} /> Download pack
+          </a>
+          {mirrors.map((m) => (
+            <a class="btn btn-ghost" href={m.url} target="_blank" rel="noopener noreferrer">
+              Mirror {m.label}
+            </a>
+          ))}
+        </>
+      ) : (
+        <span class="btn btn-ghost pack-unavailable" aria-disabled="true">
+          <Icon name="archive" size={17} /> Pack belum tersedia
+        </span>
+      )}
+    </div>
+  </div>
+)}

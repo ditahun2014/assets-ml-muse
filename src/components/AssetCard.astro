@@ -1,6 +1,7 @@
 ---
 import Icon from "./Icon.astro";
 import { formatBytes, type AssetItem } from "../data/assets";
+import { resolveAssetUrl, resolveThumbUrl } from "../data/site";
 interface Props { asset: AssetItem }
 const { asset: a } = Astro.props;
 const searchText = [a.name, a.categoryName, a.hero, a.event, ...a.tags].join(" ").toLowerCase();
@@ -19,7 +20,7 @@ const searchText = [a.name, a.categoryName, a.hero, a.event, ...a.tags].join(" "
   aria-label={`Lihat pratinjau ${a.name}`}
 >
   <div class="card-preview checker">
-    <img src={a.thumb} alt={`Pratinjau ${a.name}`} loading="lazy" width={a.width} height={a.height} />
+    <img src={resolveThumbUrl(a.thumb, a.file)} alt={`Pratinjau ${a.name}`} loading="lazy" width={a.width} height={a.height} />
     {a.isSample && <span class="badge-sample">Contoh</span>}
     <button class="fav-btn" type="button" data-fav={a.slug} aria-pressed="false" aria-label={`Simpan ${a.name} ke favorit`}>
       <Icon name="heart" size={19} />
@@ -30,7 +31,7 @@ const searchText = [a.name, a.categoryName, a.hero, a.event, ...a.tags].join(" "
     <div class="card-meta">{a.categoryName} · {a.hero}</div>
     <div class="card-meta">{a.format} · {a.width}×{a.height} · {formatBytes(a.sizeBytes)}</div>
     <div class="card-actions">
-      <a class="btn" href={a.file} download data-download aria-label={`Unduh ${a.name}`}>
+      <a class="btn" href={resolveAssetUrl(a.file)} download data-download aria-label={`Unduh ${a.name}`}>
         <Icon name="download" size={17} /> Unduh
       </a>
       <a class="btn btn-ghost" href={`/asset/${a.slug}/`} data-detail-link>Detail</a>

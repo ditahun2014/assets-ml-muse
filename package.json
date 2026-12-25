@@ -1,1 +1,18 @@
-{"dependencies":{"astro":"^5.18.2"},"name":"dawnvault-mlbb-assets","private":true,"scripts":{"build":"astro build","dev":"astro dev","generate-samples":"node scripts/generate-samples.mjs","import-assets":"node scripts/import-assets.mjs","preview":"astro preview"},"type":"module","version":"0.1.0"}
+{
+  "dependencies": {
+    "astro": "^5.18.2"
+  },
+  "name": "dawnvault-mlbb-assets",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "generate-samples": "node scripts/generate-samples.mjs",
+    "import-assets": "node scripts/import-assets.mjs",
+    "preview": "astro preview",
+    "prepare-pages-assets": "node scripts/prepare-pages-assets.mjs",
+    "make-packs": "node scripts/make-packs.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
